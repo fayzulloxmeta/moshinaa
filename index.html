@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVTO MARKET — Premium Avtomobil Marketplace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="preloader" id="preloader">
+    <div class="loader-ring"></div>
+    <p>AVTO <span>MARKET</span></p>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="AVTO MARKET bosh sahifa">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldFrame" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF2B8" />
+                <stop offset="35%" stop-color="#D4AF37" />
+                <stop offset="70%" stop-color="#8A6A18" />
+                <stop offset="100%" stop-color="#F5D97A" />
+              </linearGradient>
+              <linearGradient id="shieldCore" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#222229" />
+                <stop offset="50%" stop-color="#101014" />
+                <stop offset="100%" stop-color="#050507" />
+              </linearGradient>
+              <linearGradient id="chromeCar" x1="14" y1="30" x2="50" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="50%" stop-color="#F0D26A" />
+                <stop offset="100%" stop-color="#B9932B" />
+              </linearGradient>
+            </defs>
+            <path d="M32 4L54 12V30C54 44.5 44.2 54.8 32 60C19.8 54.8 10 44.5 10 30V12L32 4Z" fill="url(#goldFrame)" />
+            <path d="M32 8L50 14.5V29.5C50 41.8 41.9 50.6 32 55.2C22.1 50.6 14 41.8 14 29.5V14.5L32 8Z" fill="url(#shieldCore)" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="0.9" />
+            <path d="M24 22L26.5 17L32 20.5L37.5 17L40 22H24Z" fill="url(#goldFrame)" />
+            <path d="M17.5 36.5L21 31.2C22.2 29.4 24.3 28.4 26.5 28.4H37.8C40.1 28.4 42.2 29.5 43.4 31.4L46.5 36.5H17.5Z" fill="url(#chromeCar)" />
+            <path d="M23.5 30.2H39.5L41.8 34.4H21.2L23.5 30.2Z" fill="#0B0B0F" opacity="0.88" />
+            <rect x="19" y="36.2" width="5.5" height="2" rx="1" fill="#FFF7D1" />
+            <rect x="39.5" y="36.2" width="5.5" height="2" rx="1" fill="#FFF7D1" />
+            <path d="M17 36.5H47L45.5 41H18.5L17 36.5Z" fill="#18181E" stroke="url(#goldFrame)" stroke-width="0.8" />
+            <rect x="27" y="37.6" width="10" height="2.2" rx="0.8" fill="url(#goldFrame)" opacity="0.9" />
+            <circle cx="22.5" cy="41.5" r="3" fill="#0B0B0F" stroke="url(#goldFrame)" stroke-width="1.2" />
+            <circle cx="41.5" cy="41.5" r="3" fill="#0B0B0F" stroke="url(#goldFrame)" stroke-width="1.2" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">AVTO <strong>MARKET</strong></span>
+          <span class="brand-sub">EST. 2026 &bull; LUXURY MOTORS</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">Bosh sahifa</a>
+        <a href="#cars" class="nav-link">Avtomobillar</a>
+        <a href="#categories" class="nav-link">Kategoriyalar</a>
+        <a href="#about" class="nav-link">Biz haqimizda</a>
+        <a href="#contact" class="nav-link">Aloqa</a>
+      </nav>
+
+      <div class="nav-tools">
+        <button class="icon-btn" id="openFavoritesBtn" title="Sevimlilar">
+          <i class="fa-regular fa-heart"></i>
+          <span>Sevimlilar</span>
+          <em class="count-badge" id="favCount">0</em>
+        </button>
+
+        <button class="icon-btn gold-btn" id="openCartBtn" title="Savatcha">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>Savatcha</span>
+          <em class="count-badge dark-badge" id="cartCount">0</em>
+        </button>
+
+        <button class="icon-btn" id="open3dGarageBtn" title="3D Garaj">
+          <i class="fa-solid fa-cube"></i>
+          <span>3D Garaj</span>
+        </button>
+
+        <button class="hamburger" id="hamburger" aria-label="Menyuni ochish">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-vignette"></div>
+    <div class="container hero-content">
+      <span class="hero-tag"><i class="fa-solid fa-crown"></i> Premium Automotive Marketplace</span>
+      <h1>ORZUYINGIZDAGI AVTOMOBILNI BIZ BILAN TOPING</h1>
+      <p>Eng yaxshi avtomobillar, qulay narxlar va ishonchli xizmat — barchasi bir joyda.</p>
+
+      <div class="hero-actions">
+        <a href="#cars" class="btn btn-gold">
+          <i class="fa-solid fa-car"></i> Avtomobillarni ko‘rish
+        </a>
+        <a href="#contact" class="btn btn-glass">
+          <i class="fa-solid fa-phone-volume"></i> Biz bilan bog‘lanish
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong>500+</strong>
+          <span>sotilgan avtomobil</span>
+        </div>
+        <div class="stat-box">
+          <strong>100+</strong>
+          <span>mavjud avtomobil</span>
+        </div>
+        <div class="stat-box">
+          <strong>24/7</strong>
+          <span>mijozlarga xizmat</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section categories-section" id="categories">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="tag">Kategoriyalar</span>
+        <h2>Avtomobil Turlari Bo‘yicha Tanlang</h2>
+        <p>Har bir kategoriya bosilganda mos avtomobillar katalogda avtomatik ko‘rsatiladi.</p>
+      </div>
+
+      <div class="category-grid" id="categoryGrid">
+        <button class="cat-card active" data-category="all">
+          <i class="fa-solid fa-border-all"></i>
+          <span>Barchasi (20)</span>
+        </button>
+        <button class="cat-card" data-category="Sedan">
+          <i class="fa-solid fa-car"></i>
+          <span>Sedan</span>
+        </button>
+        <button class="cat-card" data-category="SUV">
+          <i class="fa-solid fa-truck-pickup"></i>
+          <span>SUV</span>
+        </button>
+        <button class="cat-card" data-category="Sport">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Sport</span>
+        </button>
+        <button class="cat-card" data-category="Premium">
+          <i class="fa-solid fa-gem"></i>
+          <span>Premium</span>
+        </button>
+        <button class="cat-card" data-category="Elektromobil">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Elektromobil</span>
+        </button>
+        <button class="cat-card" data-category="Oilaviy">
+          <i class="fa-solid fa-users"></i>
+          <span>Oilaviy avtomobillar</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section catalog-section" id="cars">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="tag">Katalog</span>
+        <h2>20 Ta Saralangan Avtomobil</h2>
+        <p>Brend, model, yil, yoqilg‘i, transmissiya va narx bo‘yicha aniq qidiruv tizimi.</p>
+      </div>
+
+      <div class="filter-panel glass-card reveal">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Avtomobil nomi, brend yoki model bo‘yicha qidiring..." />
+        </div>
+
+        <div class="filters-grid">
+          <select id="brandFilter">
+            <option value="all">Brend: Barchasi</option>
+            <option value="Chevrolet">Chevrolet</option>
+            <option value="BMW">BMW</option>
+            <option value="Mercedes-Benz">Mercedes-Benz</option>
+            <option value="Toyota">Toyota</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="Kia">Kia</option>
+            <option value="BYD">BYD</option>
+          </select>
+
+          <select id="pricePresetFilter">
+            <option value="all">Narx: Barchasi</option>
+            <option value="cheapest">Eng arzon ($15,000 gacha)</option>
+            <option value="mid">$15,000 – $50,000</option>
+            <option value="high">$50,000 – $120,000</option>
+            <option value="most-expensive">Eng qimmat ($120,000+)</option>
+          </select>
+
+          <select id="yearFilter">
+            <option value="all">Yil: Barchasi</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+          </select>
+
+          <select id="fuelFilter">
+            <option value="all">Yoqilg‘i: Barchasi</option>
+            <option value="Benzin">Benzin</option>
+            <option value="Gibrid">Gibrid</option>
+            <option value="Elektromobil">Elektromobil</option>
+          </select>
+
+          <select id="transmissionFilter">
+            <option value="all">Transmissiya: Barchasi</option>
+            <option value="Avtomat">Avtomat</option>
+            <option value="Mexanika">Mexanika</option>
+          </select>
+
+          <select id="typeFilter">
+            <option value="all">Avtomobil turi: Barchasi</option>
+            <option value="Sedan">Sedan</option>
+            <option value="SUV">SUV</option>
+            <option value="Sport">Sport</option>
+            <option value="Premium">Premium</option>
+            <option value="Elektromobil">Elektromobil</option>
+            <option value="Oilaviy">Oilaviy</option>
+          </select>
+
+          <select id="sortFilter">
+            <option value="default">Saralash: Standart</option>
+            <option value="price-asc">Eng arzon</option>
+            <option value="price-desc">Eng qimmat</option>
+            <option value="year-desc">Eng yangi</option>
+            <option value="year-asc">Eng eski</option>
+          </select>
+
+          <button class="btn btn-outline-gold" id="resetAllBtn" type="button">
+            <i class="fa-solid fa-rotate-left"></i> Tozalash
+          </button>
+        </div>
+      </div>
+
+      <div class="catalog-bar">
+        <p id="resultsMeta">20 ta avtomobil ko‘rsatilmoqda</p>
+        <div class="price-range-pill">
+          <span>Max narx: <strong id="maxPriceLabel">$250,000</strong></span>
+          <input type="range" id="maxPriceRange" min="10000" max="250000" step="5000" value="250000" />
+        </div>
+      </div>
+
+      <div class="cars-grid" id="carsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section about-section" id="about">
+    <div class="container about-layout">
+      <div class="about-card glass-card reveal">
+        <span class="tag">Biz haqimizda</span>
+        <h2>Biz haqimizda</h2>
+        <p class="about-lead">
+          AVTO MARKET — mijozlarga sifatli, ishonchli va qulay avtomobillarni taqdim etuvchi zamonaviy avtomobil savdo platformasi.
+        </p>
+
+        <div class="about-pillars">
+          <div class="pillar">
+            <i class="fa-solid fa-bullseye"></i>
+            <div>
+              <h3>Bizning maqsadimiz</h3>
+              <p>Har bir xaridorga shaffof hujjatlar, tekshirilgan texnik holat va adolatli narx asosida ideal avtomobilni tanlashda ko‘maklashish.</p>
+            </div>
+          </div>
+
+          <div class="pillar">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+              <h3>Ishonchlilik</h3>
+              <p>Barcha avtomobillar yuridik va texnik ekspertizadan o‘tgan; yashirin muammolarsiz to‘g‘ridan-to‘g‘ri rasmiylashtiriladi.</p>
+            </div>
+          </div>
+
+          <div class="pillar">
+            <i class="fa-solid fa-award"></i>
+            <div>
+              <h3>Sifat</h3>
+              <p>Mahalliy bozor hitlaridan tortib eksklyuziv sport va premium modellargacha eng sara katalog.</p>
+            </div>
+          </div>
+
+          <div class="pillar">
+            <i class="fa-solid fa-headset"></i>
+            <div>
+              <h3>Mijozlarga xizmat</h3>
+              <p>24/7 konsultatsiya, test-drayv tashkil etish va savdodan keyingi qo‘llab-quvvatlash.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual reveal">
+        <img
+          src="https://media.whatcar.com/sites/default/files/image/bmw-x5-rear-cornering_1.jpg"
+          alt="AVTO MARKET showroom"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="tag">Aloqa &amp; Lokatsiya</span>
+        <h2>Biz Bilan Bog‘laning</h2>
+        <p>Savollaringiz bormi? Quyidagi raqamlar, Telegram yoki interaktiv xarita orqali bog‘laning.</p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-cards reveal">
+          <a href="tel:+998901234567" class="contact-box glass-card">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <span>Telefon 1</span>
+              <strong>+998 90 123 45 67</strong>
+            </div>
+          </a>
+
+          <a href="tel:+998911234567" class="contact-box glass-card">
+            <i class="fa-solid fa-phone-volume"></i>
+            <div>
+              <span>Telefon 2</span>
+              <strong>+998 91 123 45 67</strong>
+            </div>
+          </a>
+
+          <a href="https://t.me/avtomarket_uz" target="_blank" rel="noopener noreferrer" class="contact-box glass-card">
+            <i class="fa-brands fa-telegram"></i>
+            <div>
+              <span>Telegram</span>
+              <strong>@avtomarket_uz</strong>
+            </div>
+          </a>
+        </div>
+
+        <div class="map-card glass-card reveal">
+          <div class="map-toolbar">
+            <span><i class="fa-solid fa-location-dot"></i> Manzil: <strong id="companyAddressLabel">Toshkent sh., Amir Temur shoh ko‘chasi, 108</strong></span>
+            <button type="button" class="btn btn-sm btn-outline-gold" id="editAddressBtn">
+              <i class="fa-solid fa-pen"></i> Manzilni o‘zgartirish
+            </button>
+          </div>
+          <div id="companyMap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="brand" aria-label="AVTO MARKET bosh sahifa">
+          <span class="brand-crest" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="goldFrameFooter" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFF2B8" />
+                  <stop offset="35%" stop-color="#D4AF37" />
+                  <stop offset="70%" stop-color="#8A6A18" />
+                  <stop offset="100%" stop-color="#F5D97A" />
+                </linearGradient>
+                <linearGradient id="shieldCoreFooter" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#222229" />
+                  <stop offset="50%" stop-color="#101014" />
+                  <stop offset="100%" stop-color="#050507" />
+                </linearGradient>
+                <linearGradient id="chromeCarFooter" x1="14" y1="30" x2="50" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="50%" stop-color="#F0D26A" />
+                  <stop offset="100%" stop-color="#B9932B" />
+                </linearGradient>
+              </defs>
+              <path d="M32 4L54 12V30C54 44.5 44.2 54.8 32 60C19.8 54.8 10 44.5 10 30V12L32 4Z" fill="url(#goldFrameFooter)" />
+              <path d="M32 8L50 14.5V29.5C50 41.8 41.9 50.6 32 55.2C22.1 50.6 14 41.8 14 29.5V14.5L32 8Z" fill="url(#shieldCoreFooter)" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="0.9" />
+              <path d="M24 22L26.5 17L32 20.5L37.5 17L40 22H24Z" fill="url(#goldFrameFooter)" />
+              <path d="M17.5 36.5L21 31.2C22.2 29.4 24.3 28.4 26.5 28.4H37.8C40.1 28.4 42.2 29.5 43.4 31.4L46.5 36.5H17.5Z" fill="url(#chromeCarFooter)" />
+              <path d="M23.5 30.2H39.5L41.8 34.4H21.2L23.5 30.2Z" fill="#0B0B0F" opacity="0.88" />
+              <rect x="19" y="36.2" width="5.5" height="2" rx="1" fill="#FFF7D1" />
+              <rect x="39.5" y="36.2" width="5.5" height="2" rx="1" fill="#FFF7D1" />
+              <path d="M17 36.5H47L45.5 41H18.5L17 36.5Z" fill="#18181E" stroke="url(#goldFrameFooter)" stroke-width="0.8" />
+              <rect x="27" y="37.6" width="10" height="2.2" rx="0.8" fill="url(#goldFrameFooter)" opacity="0.9" />
+              <circle cx="22.5" cy="41.5" r="3" fill="#0B0B0F" stroke="url(#goldFrameFooter)" stroke-width="1.2" />
+              <circle cx="41.5" cy="41.5" r="3" fill="#0B0B0F" stroke="url(#goldFrameFooter)" stroke-width="1.2" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">AVTO <strong>MARKET</strong></span>
+            <span class="brand-sub">EST. 2026 &bull; LUXURY MOTORS</span>
+          </span>
+        </a>
+        <p>Premium avtomobil savdo platformasi. Sifat, tezlik va ishonch.</p>
+      </div>
+
+      <div class="footer-contacts">
+        <h4>TELEFON RAQAMLARI &amp; TELEGRAM</h4>
+        <div class="footer-links-row">
+          <a href="tel:+998901234567" class="footer-pill">
+            <i class="fa-solid fa-phone"></i> 1. +998 90 123 45 67
+          </a>
+          <a href="tel:+998911234567" class="footer-pill">
+            <i class="fa-solid fa-phone"></i> 2. +998 91 123 45 67
+          </a>
+          <a href="https://t.me/avtomarket_uz" target="_blank" rel="noopener noreferrer" class="footer-pill gold-pill">
+            <i class="fa-brands fa-telegram"></i> @avtomarket_uz
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 AVTO MARKET. Barcha huquqlar himoyalangan. (Namuna kontaktlar keyinchalik yangilanadi)</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="detailsModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg glass-card">
+      <button class="modal-close" data-close="detailsModal" aria-label="Yopish">&times;</button>
+      <div id="detailsModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="purchaseModal" aria-hidden="true">
+    <div class="modal-dialog modal-md glass-card">
+      <button class="modal-close" data-close="purchaseModal" aria-label="Yopish">&times;</button>
+      <span class="tag">Buyurtma rasmiylashtirish</span>
+      <h2>Avtomobilni Sotib Olish</h2>
+      <div class="purchase-car-preview" id="purchaseCarPreview"></div>
+
+      <form id="purchaseForm" class="modal-form" novalidate>
+        <div class="form-group">
+          <label for="buyerName">Xaridor ismi *</label>
+          <input type="text" id="buyerName" placeholder="Masalan: Azizbek Karimov" required />
+          <small class="error-text" id="buyerNameError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="buyerPhone">Telefon raqami *</label>
+          <input type="tel" id="buyerPhone" placeholder="+998 90 123 45 67" required />
+          <small class="error-text" id="buyerPhoneError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="buyerNote">Qo‘shimcha izoh</label>
+          <textarea id="buyerNote" rows="3" placeholder="Kredit, naqd yoki test-drayv haqida izoh..."></textarea>
+        </div>
+
+        <p class="backend-notice">
+          <i class="fa-solid fa-circle-info"></i> Eslatma: Hozircha backend/Telegram Bot API ulanmagan — buyurtma faqat brauzerda tekshiriladi va lokal ro‘yxatga saqlanadi (serverga yuborilmagan).
+        </p>
+
+        <button type="submit" class="btn btn-gold btn-full">
+          <i class="fa-solid fa-check"></i> BUYURTMA BERISH
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="favoritesModal" aria-hidden="true">
+    <div class="modal-dialog modal-md glass-card">
+      <button class="modal-close" data-close="favoritesModal" aria-label="Yopish">&times;</button>
+      <span class="tag">Saqlanganlar</span>
+      <h2>Sevimli Avtomobillar</h2>
+      <div id="favoritesList" class="drawer-list"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="cartModal" aria-hidden="true">
+    <div class="modal-dialog modal-md glass-card">
+      <button class="modal-close" data-close="cartModal" aria-label="Yopish">&times;</button>
+      <span class="tag">Tanlanganlar</span>
+      <h2>Savatcha</h2>
+      <div id="cartList" class="drawer-list"></div>
+      <div class="cart-footer" id="cartFooter"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="garage3dModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg glass-card garage-3d-dialog">
+      <button class="modal-close" data-close="garage3dModal" aria-label="Yopish">&times;</button>
+      <span class="tag">Interactive 3D Showroom</span>
+      <h2>3D Avtomobil Garaji (Qidiruv + Ichki Tuzilish)</h2>
+
+      <div class="garage-3d-search-row">
+        <div class="garage-3d-search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="garage3dSearchInput"
+            placeholder="Mashina nomini yozing (masalan: G63, BMW M5, Malibu, Cobalt)..."
+            autocomplete="off"
+          />
+        </div>
+        <select id="garage3dCarSelect"></select>
+      </div>
+
+      <div class="garage-3d-toolbar">
+        <div class="garage-3d-view-switch">
+          <button type="button" class="btn btn-gold btn-sm" id="viewExteriorBtn">
+            <i class="fa-solid fa-car-side"></i> Tashqi ko‘rinish
+          </button>
+          <button type="button" class="btn btn-dark btn-sm" id="viewInteriorBtn">
+            <i class="fa-solid fa-couch"></i> Ichki tuzilish
+          </button>
+        </div>
+
+        <div class="garage-3d-controls">
+          <button type="button" class="btn btn-dark btn-sm" id="toggleAutoRotateBtn">
+            <i class="fa-solid fa-rotate"></i> Avto-aylanish
+          </button>
+          <button type="button" class="btn btn-dark btn-sm" id="toggleHeadlightsBtn">
+            <i class="fa-solid fa-lightbulb"></i> Faralar
+          </button>
+          <input type="color" id="garage3dColorPicker" value="#d4af37" title="Kuzov rangi" />
+        </div>
+      </div>
+
+      <div id="garage3dCanvasWrap" class="garage-3d-canvas-wrap">
+        <div class="garage-3d-badge" id="garage3dCarBadge"></div>
+      </div>
+      <p class="garage-3d-hint">
+        Qidiruvga mashina nomini yozing — 3D model avtomatik o‘zgaradi. <strong>Ichki tuzilish</strong> tugmasi bilan salonni (rul, o‘rindiqlar, ekran, konsol) ko‘ring.
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Yuqoriga">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
